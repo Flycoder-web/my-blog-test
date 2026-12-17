@@ -1,0 +1,8 @@
+# 本地运行与代理工具产生的临时目录
+.tmp/
+.grape-workspace.json
+.grape-workspace-lease.json
+.grape/
+.skills/
+.git-session/
+.git-askpass.sh
