@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>云游志 · 看见世界的另一种颜色</title>
+  <meta name="description" content="云游志是一个记录山川、湖海、星河与日落的风景博客，用光影与动态讲述旅途。" />
+  <meta name="theme-color" content="#05070f" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">⛰</span>
+      <span>云游志</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#notes">游记</a>
+      <a href="#gallery">光影</a>
+      <a href="#about">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换亮暗主题">
+      <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="aurora" aria-hidden="true">
+        <span class="aurora-band aurora-1"></span>
+        <span class="aurora-band aurora-2"></span>
+        <span class="aurora-band aurora-3"></span>
+      </div>
+
+      <div class="hero-content parallax" data-speed="0.25">
+        <p class="eyebrow">WANDER · WONDER · REPEAT</p>
+        <h1 class="hero-title">
+          <span class="gradient-text" id="typewriter">看见世界的另一种颜色</span><span class="caret" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-desc">
+          把山川、湖海、星河与日落，收进一枚会呼吸的页面。<br />
+          向下滚动，让光影开始流动。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#notes">开始漫游 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#gallery">看看光影</a>
+        </div>
+      </div>
+
+      <div class="mountains" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="mountain-layer m1" d="M0,220 L180,120 L320,210 L470,90 L640,220 L820,130 L980,230 L1140,140 L1290,220 L1440,150 L1440,320 L0,320 Z" />
+          <path class="mountain-layer m2" d="M0,260 L140,180 L300,260 L460,170 L620,270 L780,190 L940,280 L1100,200 L1260,270 L1440,210 L1440,320 L0,320 Z" />
+          <path class="mountain-layer m3" d="M0,300 L200,240 L380,300 L560,250 L740,310 L920,260 L1100,315 L1280,270 L1440,300 L1440,320 L0,320 Z" />
+        </svg>
+      </div>
+
+      <a class="scroll-hint" href="#stats" aria-label="向下滚动">
+        <span class="scroll-dot" aria-hidden="true"></span>
+        <span>SCROLL</span>
+      </a>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="stat reveal">
+        <span class="stat-num" data-count="128">0</span>
+        <span class="stat-label">篇旅行手记</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="42">0</span>
+        <span class="stat-label">座海岛</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="76">0</span>
+        <span class="stat-label">次日出</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num" data-count="9">0</span>
+        <span class="stat-label">年漂流</span>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="section-head reveal">
+        <p class="section-kicker">TRAVEL NOTES</p>
+        <h2 class="section-title">最近的旅途手记</h2>
+        <p class="section-sub">每一段路，都是一次与世界的低声交谈。</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" type="button" data-filter="all">全部</button>
+        <button class="filter" type="button" data-filter="mountain">山野</button>
+        <button class="filter" type="button" data-filter="ocean">海岛</button>
+        <button class="filter" type="button" data-filter="desert">荒漠</button>
+        <button class="filter" type="button" data-filter="aurora">极光</button>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card reveal" data-category="mountain" tabindex="0">
+          <div class="card-visual visual-snow">
+            <span class="card-badge">山野</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">海拔 4,808m · 清晨</p>
+            <h3 class="card-title">雪山之巅的第一缕光</h3>
+            <p class="card-text">在氧气的边缘等待日出，风把云海吹成了流动的金色。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="aurora" tabindex="0">
+          <div class="card-visual visual-aurora">
+            <span class="card-badge">极光</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">北纬 69° · 深夜</p>
+            <h3 class="card-title">极光坠落的那个夜晚</h3>
+            <p class="card-text">绿色的光带在头顶缓缓流动，整片雪原安静得像一场梦。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="ocean" tabindex="0">
+          <div class="card-visual visual-sea">
+            <span class="card-badge">海岛</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">碧蓝环礁 · 午后</p>
+            <h3 class="card-title">蓝色海湾里的慢时光</h3>
+            <p class="card-text">潮水一层层漫过脚背，把整个下午泡成了透明的蓝色。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="desert" tabindex="0">
+          <div class="card-visual visual-dune">
+            <span class="card-badge">荒漠</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">撒哈拉边缘 · 黄昏</p>
+            <h3 class="card-title">沙丘尽头的落日</h3>
+            <p class="card-text">风在沙脊上刻下波纹，落日把整片荒漠烧成温柔的橘红。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="mountain" tabindex="0">
+          <div class="card-visual visual-cloud">
+            <span class="card-badge">山野</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">高山营地 · 黎明</p>
+            <h3 class="card-title">睡在云海之上</h3>
+            <p class="card-text">帐篷外是翻涌的云，头顶是尚未熄灭的星河。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="ocean" tabindex="0">
+          <div class="card-visual visual-stars">
+            <span class="card-badge">海岛</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">离岛 · 凌晨</p>
+            <h3 class="card-title">星河落进海平面</h3>
+            <p class="card-text">没有城市灯光的夜里，银河近得像是伸手就能捞起。</p>
+            <span class="card-link">阅读全文 →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <p class="section-kicker">LIGHT &amp; SHADOW</p>
+        <h2 class="section-title">光影画廊</h2>
+        <p class="section-sub">把时间定格，让颜色自己说话。</p>
+      </div>
+
+      <div class="gallery" id="galleryGrid">
+        <figure class="tile tile-1 reveal"><figcaption>金色山脊</figcaption></figure>
+        <figure class="tile tile-2 reveal"><figcaption>极光低语</figcaption></figure>
+        <figure class="tile tile-3 reveal"><figcaption>潮汐之蓝</figcaption></figure>
+        <figure class="tile tile-4 reveal"><figcaption>沙海纹理</figcaption></figure>
+        <figure class="tile tile-5 reveal"><figcaption>云上黎明</figcaption></figure>
+        <figure class="tile tile-6 reveal"><figcaption>星落海面</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-card reveal">
+        <p class="section-kicker">ABOUT ME</p>
+        <h2 class="section-title">你好，我是旅人。</h2>
+        <p class="about-text">
+          我喜欢在陌生城市的清晨醒来，也喜欢在荒野里等一场没有预告的日落。
+          这里收录我走过的山川与湖海，愿你在这些光影里，找到属于自己的远方。
+        </p>
+        <div class="about-tags">
+          <span># 徒步</span><span># 摄影</span><span># 星空</span><span># 慢旅行</span>
+        </div>
+        <a class="btn btn-primary" href="#top">回到顶部 ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> 云游志 · 用光影记录远方</p>
+    <p class="footer-sub">Made with a little wanderlust.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
